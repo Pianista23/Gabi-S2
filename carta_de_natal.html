@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma carta de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Reenie+Beanie&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root { --noite:#170b24; --roxo:#4b1d6b; --ameixa:#2d1043; --lilas:#b99ad6; --papel:#e6dccb; --tinta:#2a1633; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; background:radial-gradient(ellipse at center, var(--roxo), var(--noite) 75%) fixed;
+         font-family:"IM Fell English", Georgia, serif; color:var(--papel); overflow-x:hidden; }
+
+  .neve { position:fixed; top:-10px; border-radius:50%; background:var(--lilas); pointer-events:none; animation:cair linear infinite; }
+  @keyframes cair { to { transform:translate(30px,105vh); } }
+
+  main { min-height:100vh; display:grid; grid-template-columns:1fr minmax(300px,540px) 1fr; align-items:center; gap:24px; padding:24px 20px; }
+  .centro { grid-column:2; grid-row:1; text-align:center; }
+  h1 { font-family:"UnifrakturMaguntia", serif; font-weight:400; font-size:2.4rem; color:var(--lilas); margin-bottom:24px; }
+
+  .envelope { position:relative; display:block; width:100%; max-width:380px; aspect-ratio:8/5; margin:0 auto; border:0;
+              cursor:pointer; background:var(--ameixa); box-shadow:0 18px 40px #0009; transition:transform .3s; }
+  .envelope:hover { transform:rotate(-2deg) scale(1.03); }
+  .aba { position:absolute; inset:0 0 auto 0; height:65%; background:var(--roxo); clip-path:polygon(0 0,100% 0,50% 100%);
+         transform-origin:top; transition:transform .6s; }
+  .selo { position:absolute; left:50%; top:62%; transform:translate(-50%,-50%); font-size:4rem; color:#0d0614;
+          text-shadow:0 0 2px var(--lilas), 0 0 14px var(--lilas); }
+  .abrindo .aba { transform:rotateX(180deg); }
+  .abrindo .selo { opacity:0; }
+  .dica { margin-top:20px; font-style:italic; color:var(--lilas); }
+
+  .carta { display:none; max-height:75vh; overflow-y:auto; text-align:left; background:var(--papel); color:var(--tinta);
+           padding:40px 32px; box-shadow:inset 0 0 60px #7a5a3a66, 0 18px 40px #0009; font-size:1.15rem; line-height:1.7;
+           animation:surgir .8s ease both; }
+  .carta h2 { font-weight:400; font-style:italic; margin-bottom:20px; }
+  .carta p { margin-bottom:18px; }
+  .assinatura { text-align:right; font-family:"Reenie Beanie", cursive; font-size:2rem; }
+  .fechar { background:none; border:0; border-bottom:1px solid; font:italic 1rem "IM Fell English", serif; color:var(--roxo); cursor:pointer; }
+  @keyframes surgir { from { opacity:0; transform:translateY(40px); } }
+
+  .lado { grid-row:1; display:flex; flex-direction:column; align-items:center; gap:22px; visibility:hidden; }
+  .esquerda { grid-column:1; }
+  .direita { grid-column:3; }
+  .polaroid { width:min(100%,200px); background:#f1ebe0; padding:10px 10px 8px; box-shadow:0 10px 24px #000a;
+              transform:rotate(var(--giro)); color:var(--tinta); text-align:center; }
+  .foto { position:relative; aspect-ratio:1; overflow:hidden; background:#3b2a48; color:var(--lilas); display:grid; place-items:center; }
+  .foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:sepia(.35) contrast(1.1) saturate(.75); }
+  figcaption { font-family:"Reenie Beanie", cursive; font-size:1.6rem; }
+
+  .aberta .envelope, .aberta .dica { display:none; }
+  .aberta .carta { display:block; }
+  .aberta .lado { visibility:visible; animation:surgir 1s .3s ease both; }
+
+  @media (max-width:800px) {
+    main { grid-template-columns:1fr 1fr; align-content:center; gap:16px; }
+    .centro { grid-column:1 / -1; }
+    .lado { grid-row:2; display:none; }
+    .esquerda { grid-column:1; }
+    .direita { grid-column:2; }
+    .aberta .lado { display:flex; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } .neve { display:none; } }
+</style>
+</head>
+<body>
+
+<main id="pagina">
+
+  <!-- ===== ONDE COLOCAR AS FOTOS =====
+       Crie uma pasta "fotos" ao lado deste arquivo e coloque
+       foto1.jpg até foto6.jpg dentro dela.
+       Para usar outro nome, troque o src="..."
+       As legendas ficam em <figcaption>.
+  -->
+
+  <!-- FOTOS DA ESQUERDA -->
+  <aside class="lado esquerda">
+    <figure class="polaroid" style="--giro:-5deg">
+      <div class="foto">foto 1<img src="gabi 1.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>minha rainha cósmica</figcaption>
+    </figure>
+    <figure class="polaroid" style="--giro:4deg">
+      <div class="foto">foto 2<img src="gabi 2.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>nós</figcaption>
+    </figure>
+    <figure class="polaroid" style="--giro:-3deg">
+      <div class="foto">foto 3<img src="gabi 3.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>olhos de ressaca</figcaption>
+    </figure>
+  </aside>
+
+  <section class="centro">
+    <h1>Feliz Natal, meu amor!</h1>
+
+    <button class="envelope" id="envelope" aria-label="Abrir a carta">
+      <span class="aba"></span>
+      <span class="selo">♥</span>
+    </button>
+    <p class="dica">toque na carta para abrir</p>
+
+    <article class="carta" id="carta" tabindex="-1">
+      <h2>Merry Christmas, meu amor.</h2>
+      <p>Eu odeio Natal, mas sinto que, por ter você, a ideia de comemorar algo parece mais interessante. Por mais que você não esteja comigo, só de pensar que a gente tá junto já me traz uma tremenda felicidade.</p>
+      <p>Tipo, a garota que eu admiro desde o começo do ano tá comigo? Às vezes isso não parece se encaixar, kssksk. Mas eu fico feliz em tê-la comigo.</p>
+      <p>Você é indescritível. Eu não queria ser tão clichê, mas tenho que admitir que você é perfeita, linda, charmosa, cheirosa, magnífica. E, se for pra ser raso assim, eu poderia falar até o próximo Natal.</p>
+      <p>Então, deixa eu aprofundar mais um pouco.</p>
+      <p>Você é uma pessoa tão especial pra mim. Não importa quantas vezes eu falo que você tá bonita, nunca vou conseguir transmitir o quão bela eu te acho por palavras. Sua beleza é indescritível. É como se eu encontrasse Cthulhu, só que, ao invés de ser algo incompreensível aos olhos humanos, você tem uma beleza que eu, mero mortal, não conseguiria descrever.</p>
+      <p>Isso porque eu nem falei dos seus olhos.</p>
+      <p>Acho que eles se tornaram minha coisa favorita em você. Eu amo vê-los. Por mais que eles não sejam grandes o suficiente pra eu compará-los com a lua, do mesmo jeito que você faz com os meus, eles têm a mesma beleza.</p>
+      <p>Eu não queria falar isso de novo para dar uma inovada, mas não tem como: seus olhos de ressaca são maravilhosos. Eu sinto que consigo me perder no seu olhar.</p>
+      <p>Aí, tantas coisas que você é magnífica!</p>
+      <p>Eu poderia falar por horas da sua aparência (eu só não teria adjetivos pra tanta coisa bela), mas sabe, não só de beleza carnal se vive uma rainha cósmica como você.</p>
+      <p>Sua personalidade...</p>
+      <p>Eu amo o seu jeito, meio estranha, mas com certeza mais normal que eu, e eu gosto disso.</p>
+      <p>Sem querer ser clichê de novo, mas já sendo, eu sinto que você me completa. A gente tem tantas coisas em comum e tantas coisas diferentes, provavelmente um dos grandes motivos de eu ter me apaixonado tanto por você.</p>
+      <p>Desde que a gente começou a se conhecer, eu aprendi tantas coisas. Eu nem sabia a diferença entre os partidos de direita e esquerda, kssksk.</p>
+      <p>Eu lembro do começo, no mês das eleições. Você parecia que ia surtar, quer dizer, você tava surtando. Eu não aguentava mais ouvir você falar sobre política, afinal, eu odeio política.</p>
+      <p>Mas olha onde o amor me levou: eu fui em uma manifestação do Lula por sua causa.</p>
+      <p>Definitivamente, não foi um dos melhores encontros que a gente poderia ter, mas foi legal. Se for pra te ver, não importa onde seja, eu sei que vai ser legal.</p>
+      <p>Eu queria falar mais, mas sinto que já tá muito grande.</p>
+      <p>Então, saiba que eu te amo. Eu não falo isso da boca pra fora. Eu te amo e quero te amar.</p>
+      <p>Eu não me importo se você ainda não sente o mesmo por mim, tudo tem o seu tempo. Talvez eu esteja sendo muito emocionado, mas eu só quero que você seja feliz com as suas escolhas.</p>
+      <p>E eu vou tentar fazer de tudo pra você ter a certeza de poder dizer "eu te amo". Óbvio que eu não quero te forçar a nada.</p>
+      <p>Bom, eu não sei finalizar isso, ksksks. Eu só saí escrevendo.</p>
+      <p class="assinatura">te amo, Gabi.</p>
+      <button class="fechar" id="fechar">guardar a carta</button>
+    </article>
+  </section>
+
+  <!-- FOTOS DA DIREITA -->
+  <aside class="lado direita">
+    <figure class="polaroid" style="--giro:5deg">
+      <div class="foto">foto 4<img src="gabi 4.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>meu amor</figcaption>
+    </figure>
+    <figure class="polaroid" style="--giro:-4deg">
+      <div class="foto">foto 5<img src="gabi 5.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>Minha formanda</figcaption>
+    </figure>
+    <figure class="polaroid" style="--giro:3deg">
+      <div class="foto">foto 6<img src="gabi 6.jpeg" alt="" onerror="this.remove()"></div>
+      <figcaption>te amo</figcaption>
+    </figure>
+  </aside>
+
+</main>
+
+<script>
+  const pagina = document.getElementById("pagina");
+  const envelope = document.getElementById("envelope");
+  const carta = document.getElementById("carta");
+
+  envelope.addEventListener("click", () => {
+    envelope.classList.add("abrindo");
+    setTimeout(() => {
+      pagina.classList.add("aberta");
+      carta.scrollTop = 0;
+      carta.focus({ preventScroll: true });
+    }, 650);
+  });
+
+  document.getElementById("fechar").addEventListener("click", () => {
+    pagina.classList.remove("aberta");
+    envelope.classList.remove("abrindo");
+    envelope.focus();
+  });
+
+  for (let i = 0; i < 40; i++) {
+    const floco = document.createElement("span");
+    const tam = 2 + Math.random() * 4;
+    floco.className = "neve";
+    floco.style.cssText = `left:${Math.random()*100}vw; width:${tam}px; height:${tam}px; opacity:${.3+Math.random()*.5};
+      animation-duration:${7+Math.random()*9}s; animation-delay:-${Math.random()*15}s`;
+    document.body.appendChild(floco);
+  }
+</script>
+</body>
+</html>
